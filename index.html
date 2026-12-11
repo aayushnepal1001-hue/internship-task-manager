@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Track internship applications, deadlines, and progress." />
+    <title>Internship Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Internship Hub home">
+          <span class="brand-mark">IH</span>
+          <span>Internship Hub</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav-item active" type="button" data-view="all">
+            <span aria-hidden="true">▦</span> All applications
+          </button>
+          <button class="nav-item" type="button" data-view="saved">
+            <span aria-hidden="true">☆</span> Saved
+          </button>
+          <button class="nav-item" type="button" data-view="applied">
+            <span aria-hidden="true">✓</span> Applied
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="avatar">AN</div>
+          <div>
+            <strong>Your workspace</strong>
+            <small>Local portfolio demo</small>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Internship dashboard</p>
+            <h1>Applications</h1>
+          </div>
+          <button class="primary-button" id="openModal" type="button">
+            <span aria-hidden="true">＋</span> Add application
+          </button>
+        </header>
+
+        <section class="stats" aria-label="Application statistics">
+          <article class="stat-card">
+            <span class="stat-icon blue" aria-hidden="true">▦</span>
+            <div><strong id="totalCount">0</strong><span>Total</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon purple" aria-hidden="true">✓</span>
+            <div><strong id="appliedCount">0</strong><span>Applied</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon amber" aria-hidden="true">◷</span>
+            <div><strong id="interviewCount">0</strong><span>Interviews</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green" aria-hidden="true">↗</span>
+            <div><strong id="offerCount">0</strong><span>Offers</span></div>
+          </article>
+        </section>
+
+        <section class="toolbar" aria-label="Search and filter">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search company or role" aria-label="Search applications" />
+          </label>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="Saved">Saved</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </section>
+
+        <section class="table-card">
+          <div class="table-head" role="row">
+            <span>Company & role</span>
+            <span>Status</span>
+            <span>Deadline</span>
+            <span>Last update</span>
+            <span aria-label="Actions"></span>
+          </div>
+          <div id="applicationList" class="application-list"></div>
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-icon">⌕</div>
+            <h2>No applications found</h2>
+            <p>Try another search or add a new internship application.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="applicationModal">
+      <form id="applicationForm">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">New opportunity</p>
+            <h2>Add application</h2>
+          </div>
+          <button class="icon-button" id="closeModal" type="button" aria-label="Close">×</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Company
+            <input name="company" required maxlength="60" placeholder="e.g. GitHub" />
+          </label>
+          <label>
+            Role
+            <input name="role" required maxlength="80" placeholder="e.g. Software Engineering Intern" />
+          </label>
+          <label>
+            Status
+            <select name="status">
+              <option>Saved</option>
+              <option>Applied</option>
+              <option>Interview</option>
+              <option>Offer</option>
+              <option>Rejected</option>
+            </select>
+          </label>
+          <label>
+            Deadline
+            <input name="deadline" type="date" required />
+          </label>
+          <label class="full-width">
+            Application link
+            <input name="url" type="url" placeholder="https://company.com/careers/role" />
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="secondary-button" id="cancelModal" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save application</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
