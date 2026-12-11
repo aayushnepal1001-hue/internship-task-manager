@@ -93,7 +93,6 @@ function escapeAttribute(value) {
 }
 
 form.addEventListener("submit", event => {
-  event.preventMessage?.();
   event.preventDefault();
   const data = new FormData(form);
   applications.unshift({
@@ -121,8 +120,8 @@ list.addEventListener("click", event => {
 
 document.querySelector("#openModal").addEventListener("click", () => modal.showModal());
 document.querySelector("#closeModal").addEventListener("click", () => modal.close());
-document.querySelector("#cancelModal").addEvent("close", () => form.reset());
 document.querySelector("#cancelModal").addEventListener("click", () => modal.close());
+modal.addEventListener("close", () => form.reset());
 
 searchInput.addEventListener("input", render);
 statusFilter.addEventListener("change", render);
